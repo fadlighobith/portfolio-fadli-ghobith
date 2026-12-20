@@ -22,6 +22,170 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    /* ---------- Data-driven sections: projects & certificates (data: js/data.js) ---------- */
+    const DATA = typeof PORTFOLIO_DATA !== "undefined" ? PORTFOLIO_DATA : null;
+    const certGrid = document.getElementById("certGrid");
+
+    function h(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text != null) node.textContent = text;
+        return node;
+    }
+
+    function createProjectCard(project) {
+        const col = h("div", "col-6 col-md-4");
+        const card = h("article", "project-card");
+
+        const img = h("img", "project-img");
+        img.src = DATA.paths.projects + project.image;
+        img.alt = project.title + " screenshot";
+        img.loading = "lazy";
+        img.decoding = "async";
+
+        const body = h("div", "project-body");
+        const techs = h("div", "project-techs");
+        (project.techs || []).forEach((key) => {
+            const tech = DATA.techIcons[key];
+            if (!tech) {
+                console.warn("data.js: ikon teknologi tidak dikenal -> " + key);
+                return;
+            }
+            const chip = h("span", "project-tech-card");
+            chip.title = tech.label;
+            chip.appendChild(h("i", tech.icon + " colored"));
+            techs.appendChild(chip);
+        });
+
+        body.append(h("h4", "", project.title), h("p", "", project.description), techs);
+        card.append(img, body);
+        col.appendChild(card);
+        return col;
+    }
+
+    function createCertificateCard(cert, index, animate) {
+        const col = h("div", "col-6 col-md-4");
+        if (animate) {
+            col.classList.add("cert-enter");
+            col.style.setProperty("--i", index);
+        }
+
+        const card = h("article", "achievement-card");
+        card.tabIndex = 0;
+        card.setAttribute("role", "button");
+        card.setAttribute("aria-label", "View certificate: " + cert.title);
+        card.dataset.cursor = "View";
+
+        const img = h("img");
+        img.src = DATA.paths.certificates + cert.image;
+        img.alt = "Certificate " + cert.title;
+        img.loading = "lazy";
+        img.decoding = "async";
+
+        const body = h("div", "achievement-body");
+        body.append(h("h4", "", cert.title), h("p", "", cert.description));
+
+        card.append(img, body);
+        col.appendChild(card);
+        return col;
+    }
+
+    function initCertificates() {
+        const tabsEl = document.getElementById("certTabs");
+        const panel = document.getElementById("certPanel");
+        const empty = document.getElementById("certEmpty");
+        const emptyText = document.getElementById("certEmptyText");
+        if (!tabsEl || !certGrid || !panel) return;
+
+        const categories = DATA.certificateCategories;
+        const certs = DATA.certificates;
+        const known = new Set(categories.map((c) => c.id));
+
+        certs.forEach((c) => {
+            if (!known.has(c.category)) {
+                console.warn('data.js: kategori "' + c.category + '" belum ada di certificateCategories (' + c.title + ")");
+            }
+        });
+
+        const listFor = (id) => (id === "all" ? certs : certs.filter((c) => c.category === id));
+
+        categories.forEach((cat) => {
+            const tab = h("button", "cert-tab");
+            tab.type = "button";
+            tab.id = "certTab-" + cat.id;
+            tab.dataset.category = cat.id;
+            tab.setAttribute("role", "tab");
+            tab.setAttribute("aria-controls", "certPanel");
+            tab.append(h("span", "", cat.label), h("span", "cert-tab-count", String(listFor(cat.id).length)));
+            tabsEl.appendChild(tab);
+        });
+
+        const tabs = [...tabsEl.children];
+
+        function select(id, animate) {
+            const cat = categories.find((c) => c.id === id) || categories[0];
+            const list = listFor(cat.id);
+
+            tabs.forEach((tab) => {
+                const on = tab.dataset.category === cat.id;
+                tab.setAttribute("aria-selected", on ? "true" : "false");
+                tab.tabIndex = on ? 0 : -1;
+            });
+            panel.setAttribute("aria-labelledby", "certTab-" + cat.id);
+
+            certGrid.replaceChildren(...list.map((c, i) => createCertificateCard(c, i, animate)));
+
+            empty.hidden = list.length > 0;
+            if (!list.length) {
+                emptyText.textContent = "No " + cat.label + " certificates yet. Check back soon.";
+                if (animate) {
+                    empty.classList.remove("cert-enter");
+                    void empty.offsetWidth;
+                    empty.classList.add("cert-enter");
+                }
+            }
+        }
+
+        tabsEl.addEventListener("click", (event) => {
+            const tab = event.target.closest(".cert-tab");
+            if (!tab || tab.getAttribute("aria-selected") === "true") return;
+            select(tab.dataset.category, true);
+            tab.scrollIntoView({ block: "nearest", inline: "center", behavior: reduceMotion ? "auto" : "smooth" });
+        });
+
+        tabsEl.addEventListener("keydown", (event) => {
+            const index = tabs.indexOf(document.activeElement);
+            if (index < 0) return;
+            let next = null;
+            if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+            else if (event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
+            else if (event.key === "Home") next = 0;
+            else if (event.key === "End") next = tabs.length - 1;
+            if (next === null) return;
+            event.preventDefault();
+            tabs[next].focus();
+            select(tabs[next].dataset.category, true);
+        });
+
+        select(DATA.defaultCertificateCategory || "all", false);
+    }
+
+    if (!DATA) {
+        console.error("js/data.js belum dimuat. Pastikan <script src=\"js/data.js\"> ada sebelum js/script.js.");
+    } else {
+        const projectGrid = document.getElementById("projectGrid");
+        if (projectGrid) projectGrid.replaceChildren(...DATA.projects.map(createProjectCard));
+
+        initCertificates();
+
+        document.querySelectorAll("[data-count-source]").forEach((el) => {
+            const list = DATA[el.dataset.countSource];
+            if (!Array.isArray(list)) return;
+            el.dataset.count = list.length;
+            el.textContent = list.length;
+        });
+    }
+
     const nav = document.getElementById("mainNav");
     const navMenu = document.getElementById("navMenu");
     const navIndicator = document.querySelector(".nav-indicator");
@@ -344,31 +508,39 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("keydown", triggerIntro, { once: true });
     window.addEventListener("touchstart", triggerIntro, { once: true });
 
-    const achievementCards = document.querySelectorAll(".achievement-card");
     const imageModalElement = document.getElementById("imageModal");
 
-    if (achievementCards.length > 0 && imageModalElement) {
+    if (certGrid && imageModalElement) {
         const modalInstance = new bootstrap.Modal(imageModalElement);
         const modalImg = document.getElementById("modalImg");
         const modalTitle = document.getElementById("modalTitle");
         const modalDesc = document.getElementById("modalDesc");
 
-        achievementCards.forEach(card => {
-            card.style.cursor = "pointer"; 
+        const openCertificate = (card) => {
+            const img = card.querySelector("img");
+            if (!img || !modalImg) return;
+            const title = card.querySelector("h4");
+            const desc = card.querySelector("p");
 
-            card.addEventListener("click", () => {
-                const img = card.querySelector("img");
-                const title = card.querySelector("h4") ? card.querySelector("h4").textContent : "";
-                const desc = card.querySelector("p") ? card.querySelector("p").textContent : "";
+            modalImg.src = img.src;
+            modalImg.alt = img.alt;
+            if (modalTitle) modalTitle.textContent = title ? title.textContent : "";
+            if (modalDesc) modalDesc.textContent = desc ? desc.textContent : "";
+            modalInstance.show();
+        };
 
-                if (img && modalImg) {
-                    modalImg.src = img.src;
-                    if (modalTitle) modalTitle.textContent = title;
-                    if (modalDesc) modalDesc.textContent = desc;
+        certGrid.addEventListener("click", (event) => {
+            const card = event.target.closest(".achievement-card");
+            if (card) openCertificate(card);
+        });
 
-                    modalInstance.show();
-                }
-            });
+        certGrid.addEventListener("keydown", (event) => {
+            if (event.key !== "Enter" && event.key !== " ") return;
+            const card = event.target.closest(".achievement-card");
+            if (card && event.target === card) {
+                event.preventDefault();
+                openCertificate(card);
+            }
         });
     }
 
@@ -402,6 +574,7 @@ document.addEventListener("DOMContentLoaded", () => {
             aboutImage.setAttribute("role", "button");
             aboutImage.setAttribute("tabindex", "0");
             aboutImage.setAttribute("aria-label", "Click to change photo");
+            aboutImage.dataset.cursor = "Switch";
 
             const changeImage = () => {
                 if (busy) return;
@@ -430,4 +603,88 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         });
     }
+
+    /* ---------- Cursor effect ---------- */
+    (function initCursor() {
+        const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+        if (!finePointer || reduceMotion) return;
+
+        const cursor = h("div", "cursor");
+        cursor.setAttribute("aria-hidden", "true");
+
+        const ring = h("div", "cursor-ring");
+        const ringBody = h("div", "cursor-ring-body");
+        const label = h("span", "cursor-label");
+        ringBody.appendChild(label);
+        ring.appendChild(ringBody);
+
+        const dot = h("div", "cursor-dot");
+        cursor.append(ring, dot);
+        document.body.appendChild(cursor);
+        root.classList.add("has-cursor");
+
+        const INTERACTIVE = "a, button, [role='button'], [role='tab'], .btn-close";
+
+        let mx = 0, my = 0, rx = 0, ry = 0, raf = 0, shown = false;
+
+        function follow() {
+            rx += (mx - rx) * 0.2;
+            ry += (my - ry) * 0.2;
+            ring.style.transform = "translate3d(" + rx + "px," + ry + "px,0)";
+            raf = (Math.abs(mx - rx) > 0.1 || Math.abs(my - ry) > 0.1) ? requestAnimationFrame(follow) : 0;
+        }
+
+        window.addEventListener("pointermove", (event) => {
+            if (event.pointerType !== "mouse") return;
+            mx = event.clientX;
+            my = event.clientY;
+            dot.style.transform = "translate3d(" + mx + "px," + my + "px,0)";
+
+            if (!shown) {
+                shown = true;
+                rx = mx;
+                ry = my;
+                ring.style.transform = "translate3d(" + rx + "px," + ry + "px,0)";
+                cursor.classList.add("is-visible");
+            }
+            if (!raf) raf = requestAnimationFrame(follow);
+        }, { passive: true });
+
+        root.addEventListener("mouseleave", () => {
+            shown = false;
+            cursor.classList.remove("is-visible");
+        });
+
+        document.addEventListener("pointerover", (event) => {
+            if (event.pointerType !== "mouse" || !event.target.closest) return;
+            const labelled = event.target.closest("[data-cursor]");
+            if (labelled) label.textContent = labelled.dataset.cursor;
+            cursor.classList.toggle("is-label", !!labelled);
+            cursor.classList.toggle("is-link", !!event.target.closest(INTERACTIVE));
+        });
+
+        document.addEventListener("pointerdown", (event) => {
+            if (event.pointerType !== "mouse" || event.button !== 0) return;
+            cursor.classList.add("is-down");
+
+            [
+                { w: 132, dx: 0,  dy: 0,  delay: 0 },
+                { w: 84,  dx: 9,  dy: 11, delay: 70 }
+            ].forEach((cut) => {
+                const slash = h("span", "cursor-slash");
+                slash.style.left = event.clientX + "px";
+                slash.style.top = event.clientY + "px";
+                slash.style.width = cut.w + "px";
+                slash.style.marginLeft = (-cut.w / 2) + "px";
+                slash.style.translate = cut.dx + "px " + cut.dy + "px";
+                slash.style.animationDelay = cut.delay + "ms";
+                slash.addEventListener("animationend", () => slash.remove(), { once: true });
+                document.body.appendChild(slash);
+            });
+        });
+
+        const release = () => cursor.classList.remove("is-down");
+        document.addEventListener("pointerup", release);
+        window.addEventListener("blur", release);
+    })();
 });
