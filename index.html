@@ -109,7 +109,7 @@
                         <div class="row g-3 about-experiences-counter">
                             <div class="col-4">
                                 <div class="card-about-experience">
-                                    <h3 class="counter" data-count="5">5</h3>
+                                    <h3 class="counter" data-count="5" data-count-source="projects">5</h3>
                                     <p>Projects</p>
                                 </div>
                             </div>
@@ -121,7 +121,7 @@
                             </div>
                             <div class="col-4">
                                 <div class="card-about-experience">
-                                    <h3 class="counter" data-count="16">16</h3>
+                                    <h3 class="counter" data-count="16" data-count-source="certificates">16</h3>
                                     <p>Certificates</p>
                                 </div>
                             </div>
@@ -134,78 +134,7 @@
         <section class="projects" id="projects">
             <div class="container projects-content">
                 <h2 class="section-title">Projects</h2>
-                <div class="row g-3 g-md-4">
-                    <div class="col-6 col-md-4">
-                        <article class="project-card">
-                            <img src="images/projects/devyap.png" alt="Community Website Frontend screenshot" class="project-img">
-                            <div class="project-body">
-                                <h4>Community Website Frontend</h4>
-                                <p>The website frontend uses Bootstrap and vanilla JavaScript and is used for the Competency Test Unit</p>
-                                <div class="project-techs">
-                                    <span class="project-tech-card" title="HTML"><i class="devicon-html5-plain colored"></i></span>
-                                    <span class="project-tech-card" title="CSS"><i class="devicon-css3-plain colored"></i></span>
-                                    <span class="project-tech-card" title="JavaScript"><i class="devicon-javascript-plain colored"></i></span>
-                                    <span class="project-tech-card" title="Bootstrap"><i class="devicon-bootstrap-plain colored"></i></span>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-6 col-md-4">
-                        <article class="project-card">
-                            <img src="images/projects/jayasimha.png" alt="Python CLI Application screenshot" class="project-img">
-                            <div class="project-body">
-                                <h4>Python CLI Application</h4>
-                                <p>An educational CLI application for the Festika Jatim 2025 competition, Python Application category</p>
-                                <div class="project-techs">
-                                    <span class="project-tech-card" title="Python"><i class="devicon-python-plain colored"></i></span>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-6 col-md-4">
-                        <article class="project-card">
-                            <img src="images/projects/crudphp.png" alt="PHP CRUD Website screenshot" class="project-img">
-                            <div class="project-body">
-                                <h4>PHP CRUD Website</h4>
-                                <p>Vanilla PHP CRUD website using a MySQL database</p>
-                                <div class="project-techs">
-                                    <span class="project-tech-card" title="HTML"><i class="devicon-html5-plain colored"></i></span>
-                                    <span class="project-tech-card" title="CSS"><i class="devicon-css3-plain colored"></i></span>
-                                    <span class="project-tech-card" title="Bootstrap"><i class="devicon-bootstrap-plain colored"></i></span>
-                                    <span class="project-tech-card" title="PHP"><i class="devicon-php-plain colored"></i></span>
-                                    <span class="project-tech-card" title="MySQL"><i class="devicon-mysql-plain colored"></i></span>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-6 col-md-4">
-                        <article class="project-card">
-                            <img src="images/projects/ytdlp.png" alt="yt-dlp CLI screenshot" class="project-img">
-                            <div class="project-body">
-                                <h4>yt-dlp CLI</h4>
-                                <p>A YouTube video downloader CLI application written in Java</p>
-                                <div class="project-techs">
-                                    <span class="project-tech-card" title="Java"><i class="devicon-java-plain colored"></i></span>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-6 col-md-4">
-                        <article class="project-card">
-                            <img src="images/projects/kokulikuler.png" alt="School Website Backend screenshot" class="project-img">
-                            <div class="project-body">
-                                <h4>Bazaar Website Backend</h4>
-                                <p>The bazaar backend uses PHP Native for sales purposes.</p>
-                                <div class="project-techs">
-                                    <span class="project-tech-card" title="HTML"><i class="devicon-html5-plain colored"></i></span>
-                                    <span class="project-tech-card" title="CSS"><i class="devicon-css3-plain colored"></i></span>
-                                    <span class="project-tech-card" title="PHP"><i class="devicon-php-plain colored"></i></span>
-                                    <span class="project-tech-card" title="MySQL"><i class="devicon-mysql-plain colored"></i></span>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-                </div>
+                <div class="row g-3 g-md-4" id="projectGrid"></div>
             </div>
         </section>
 
@@ -280,150 +209,12 @@
         <section class="achievements" id="achievements">
             <div class="container achievements-content">
                 <h2 class="section-title">Achievements</h2>
-                <div class="row g-3 g-md-4 achievements-cards">
-                    <div class="col-6 col-md-4">
-                        <article class="achievement-card">
-                            <img src="images/certificates/airlanggacompetition.jpeg" alt="Certificate Airlangga Competition 1">
-                            <div class="achievement-body">
-                                <h4>Airlangga Competition 1</h4>
-                                <p>Gold medalist in the English competition held by Airlangga University in 2023</p>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-6 col-md-4">
-                        <article class="achievement-card">
-                            <img src="images/certificates/minarsih.jpeg" alt="Certificate Laravel Framework Training">
-                            <div class="achievement-body">
-                                <h4>Laravel Framework Training</h4>
-                                <p>Minarsih Laravel Framework Training Certificate</p>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-6 col-md-4">
-                        <article class="achievement-card">
-                            <img src="images/certificates/festika.jpeg" alt="Certificate Festika Jatim 2025">
-                            <div class="achievement-body">
-                                <h4>Festika Jatim 2025</h4>
-                                <p>3rd Place in the Festika Jatim 2025 competition, Python Application category</p>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-6 col-md-4">
-                        <article class="achievement-card">
-                            <img src="images/certificates/ukk.jpeg" alt="Certificate Competency Testing Unit">
-                            <div class="achievement-body">
-                                <h4>Competency Testing Unit</h4>
-                                <p>Frontend Web competency test</p>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-6 col-md-4">
-                        <article class="achievement-card">
-                            <img src="images/certificates/aseanai.png" alt="Certificate AI Learning">
-                            <div class="achievement-body">
-                                <h4>AI Learning</h4>
-                                <p>Training on AI understanding from ASEAN</p>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-6 col-md-4">
-                        <article class="achievement-card">
-                            <img src="images/certificates/gamelab.png" alt="Certificate Construct Training">
-                            <div class="achievement-body">
-                                <h4>Construct Training</h4>
-                                <p>Game development training using Construct JavaScript</p>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-6 col-md-4">
-                        <article class="achievement-card">
-                            <img src="images/certificates/senopati.png" alt="Certificate Artificial Intelligence Literacy">
-                            <div class="achievement-body">
-                                <h4>Artificial Intelligence Literacy</h4>
-                                <p>AI Literacy from Senopati Academy</p>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-6 col-md-4">
-                        <article class="achievement-card">
-                            <img src="images/certificates/phpgetskill.png" alt="Certificate PHP Native Training">
-                            <div class="achievement-body">
-                                <h4>PHP Native Training</h4>
-                                <p>PHP Native training certificate from Getskill</p>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-6 col-md-4">
-                        <article class="achievement-card">
-                            <img src="images/certificates/laravelgetskill.png" alt="Certificate PHP Laravel Training">
-                            <div class="achievement-body">
-                                <h4>PHP Laravel Training</h4>
-                                <p>Laravel Framework training certificate from Getskill</p>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-6 col-md-4">
-                        <article class="achievement-card">
-                            <img src="images/certificates/githubgetskill.png" alt="Certificate GitHub Basics Tutorial">
-                            <div class="achievement-body">
-                                <h4>GitHub Basics Tutorial</h4>
-                                <p>GitHub basics tutorial certificate from Getskill</p>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-6 col-md-4">
-                        <article class="achievement-card">
-                            <img src="images/certificates/publicspeakinggetskill.png" alt="Certificate Mastering Public Speaking">
-                            <div class="achievement-body">
-                                <h4>Mastering Public Speaking</h4>
-                                <p>Mastering public speaking certificate from Getskill</p>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-6 col-md-4">
-                        <article class="achievement-card">
-                            <img src="images/certificates/digitalentmindset.png" alt="Certificate Digital Mindset">
-                            <div class="achievement-body">
-                                <h4>Digital Mindset</h4>
-                                <p>Digital mindset training by Komdigi</p>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-6 col-md-4">
-                        <article class="achievement-card">
-                            <img src="images/certificates/dicoding-financial.png" alt="Certificate Introduction to Financial Literacy">
-                            <div class="achievement-body">
-                                <h4>Introduction to Financial Literacy</h4>
-                                <p>Financial literacy introduction certificate from Dicoding</p>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-6 col-md-4">
-                        <article class="achievement-card">
-                            <img src="images/certificates/dicoding-dasar-web.png" alt="Certificate Fundamentals of Web Programming">
-                            <div class="achievement-body">
-                                <h4>Fundamentals of Web Programming</h4>
-                                <p>Basic web programming training course from Dicoding</p>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-6 col-md-4">
-                        <article class="achievement-card">
-                            <img src="images/certificates/dicoding-javascript.png" alt="Certificate Introduction to Financial Literacy">
-                            <div class="achievement-body">
-                                <h4>JavaScript Programming Fundamentals</h4>
-                                <p>Learn basic JavaScript programming from a Dicoding course</p>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-6 col-md-4">
-                        <article class="achievement-card">
-                            <img src="images/certificates/dicoding-frontend.png" alt="Certificate Web Frontend for Beginners">
-                            <div class="achievement-body">
-                                <h4>Web Frontend for Beginners</h4>
-                                <p>Learn to develop frontend web applications through a Dicoding course</p>
-                            </div>
-                        </article>
+                <div class="cert-tabs" id="certTabs" role="tablist" aria-label="Certificate categories"></div>
+                <div id="certPanel" role="tabpanel" tabindex="-1">
+                    <div class="row g-3 g-md-4 achievements-cards" id="certGrid"></div>
+                    <div class="cert-empty" id="certEmpty" hidden>
+                        <i class="bi bi-hourglass-split" aria-hidden="true"></i>
+                        <p id="certEmptyText"></p>
                     </div>
                 </div>
             </div>
@@ -497,6 +288,7 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js"></script>
     <script src="js/script.js"></script>
 </body>
 </html>

@@ -1,25 +1,3 @@
-/* ==========================================================================
-   data.js — direktori sertifikat & proyek
-   --------------------------------------------------------------------------
-   Semua sertifikat dan proyek yang tampil di web disimpan DI SINI.
-   Untuk menambah / mengubah, cukup edit file ini — index.html tidak perlu disentuh.
-
-   TAMBAH SERTIFIKAT
-     { title, description, image, category }
-       image    : nama file di folder images/certificates/
-       category : "java" | "web" | "competitions" | "others"
-                  (harus sama dengan `id` di certificateCategories)
-
-   TAMBAH PROYEK
-     { title, description, image, techs }
-       image : nama file di folder images/projects/
-       techs : daftar kunci dari `techIcons` di bawah
-
-   TAMBAH KATEGORI BARU
-     tambahkan satu baris di certificateCategories, lalu pakai id-nya
-     di field `category` sertifikat.
-   ========================================================================== */
-
 const PORTFOLIO_DATA = {
 
     paths: {
@@ -27,7 +5,7 @@ const PORTFOLIO_DATA = {
         projects: "images/projects/"
     },
 
-    /* ---------- Kategori sertifikat (urutan = urutan tab) ---------- */
+    /* ---------- Kategori sertifikat ---------- */
     certificateCategories: [
         { id: "all",          label: "All" },
         { id: "java",         label: "Java" },
@@ -36,10 +14,9 @@ const PORTFOLIO_DATA = {
         { id: "others",       label: "Others" }
     ],
 
-    /* Tab yang aktif saat web pertama kali dibuka */
     defaultCertificateCategory: "web",
 
-    /* ---------- Ikon teknologi untuk kartu proyek ---------- */
+    /* ---------- Ikon Teknologi ---------- */
     techIcons: {
         html:       { label: "HTML",       icon: "devicon-html5-plain" },
         css:        { label: "CSS",        icon: "devicon-css3-plain" },
