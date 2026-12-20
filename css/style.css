@@ -754,3 +754,176 @@ section {
     }
     .about-text h2 + p { font-size: 1.1rem; }
 }
+
+.cert-tabs {
+    display: flex;
+    gap: .5rem;
+    margin: -.3rem -.3rem 1.75rem;
+    padding: .3rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+.cert-tabs::-webkit-scrollbar { display: none; }
+
+.cert-tab {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    padding: .55rem 1.1rem;
+    font: 500 1rem/1.4 var(--font-body);
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: color .2s, border-color .2s, background-color .2s;
+}
+.cert-tab:hover {
+    color: var(--ink);
+    border-color: var(--accent);
+}
+.cert-tab:focus-visible { outline-offset: 1px; }
+.cert-tab[aria-selected="true"] {
+    color: var(--accent-ink);
+    background: var(--accent);
+    border-color: var(--accent);
+}
+.cert-tab-count {
+    font-size: .78rem;
+    font-variant-numeric: tabular-nums;
+    opacity: .7;
+}
+
+#certPanel:focus { outline: none; }
+
+.cert-empty {
+    display: grid;
+    justify-items: center;
+    gap: .5rem;
+    padding: 3.5rem 1rem;
+    text-align: center;
+    background: var(--surface);
+    border: 1px dashed var(--line);
+    border-radius: var(--radius-lg);
+}
+.cert-empty[hidden] { display: none; }
+.cert-empty i {
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--accent);
+}
+.cert-empty p { margin: 0; }
+
+.achievement-card { cursor: pointer; }
+
+.cert-enter {
+    animation: certEnter .45s cubic-bezier(.2, .7, .2, 1) both;
+    animation-delay: calc(min(var(--i, 0), 8) * 45ms);
+}
+@keyframes certEnter {
+    from { opacity: 0; translate: 0 14px; }
+    to   { opacity: 1; translate: 0 0; }
+}
+
+@media (max-width: 767.98px) {
+    .cert-tabs {
+        margin: -.3rem -.75rem 1.25rem;
+        padding: .3rem .75rem;
+        gap: .4rem;
+    }
+    .cert-tab {
+        padding: .45rem .9rem;
+        font-size: .875rem;
+    }
+    .cert-empty { padding: 2.5rem 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cert-enter { animation: none; }
+}
+
+html.has-cursor,
+html.has-cursor * { cursor: none !important; }
+
+.cursor-ring,
+.cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10000;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .25s ease;
+    will-change: transform;
+}
+.cursor.is-visible .cursor-ring,
+.cursor.is-visible .cursor-dot { opacity: 1; }
+
+.cursor-dot {
+    width: 6px;
+    height: 6px;
+    margin: -3px 0 0 -3px;
+    border-radius: 50%;
+    background: var(--accent);
+    transition: opacity .25s ease, scale .2s ease;
+}
+
+.cursor-ring { width: 0; height: 0; }
+.cursor-ring-body {
+    --ring-size: 34px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    translate: -50% -50%;
+    display: grid;
+    place-items: center;
+    width: var(--ring-size);
+    height: var(--ring-size);
+    border: 1.5px solid var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--bg) 55%, transparent);
+    transition:
+        width .3s cubic-bezier(.2, .7, .2, 1),
+        height .3s cubic-bezier(.2, .7, .2, 1),
+        background-color .25s ease;
+}
+
+.cursor-label {
+    font: 700 .78rem/1 var(--font-display);
+    letter-spacing: .02em;
+    color: var(--accent-ink);
+    opacity: 0;
+    transition: opacity .2s ease;
+}
+
+.cursor.is-link .cursor-ring-body {
+    --ring-size: 54px;
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.cursor.is-link .cursor-dot { scale: .5; }
+
+.cursor.is-label .cursor-ring-body {
+    --ring-size: 78px;
+    background: var(--accent);
+}
+.cursor.is-label .cursor-label { opacity: 1; }
+.cursor.is-label .cursor-dot { scale: 0; }
+
+.cursor.is-down .cursor-ring-body { --ring-size: 24px; }
+
+.cursor-slash {
+    position: fixed;
+    z-index: 9999;
+    height: 2px;
+    margin-top: -1px;
+    pointer-events: none;
+    rotate: -35deg;
+    background: linear-gradient(90deg, transparent, var(--accent) 30%, var(--accent) 70%, transparent);
+    animation: cursorSlash .5s cubic-bezier(.2, .7, .2, 1) both;
+}
+@keyframes cursorSlash {
+    0%   { scale: 0 1;  opacity: 1; }
+    55%  { scale: 1 1;  opacity: 1; }
+    100% { scale: 1 .2; opacity: 0; }
+}
