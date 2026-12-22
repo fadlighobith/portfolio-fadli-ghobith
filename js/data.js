@@ -103,12 +103,6 @@ const PORTFOLIO_DATA = {
             category: "others"
         },
         {
-            title: "Introduction to Financial Literacy",
-            description: "Financial literacy introduction certificate from Dicoding",
-            image: "dicoding-financial.png",
-            category: "others"
-        },
-        {
             title: "Fundamentals of Web Programming",
             description: "Basic web programming training course from Dicoding",
             image: "dicoding-dasar-web.png",
@@ -125,6 +119,18 @@ const PORTFOLIO_DATA = {
             description: "Learn to develop frontend web applications through a Dicoding course",
             image: "dicoding-frontend.png",
             category: "web"
+        },
+        {
+            title: "Introduction to Financial Literacy",
+            description: "Financial literacy introduction certificate from Dicoding",
+            image: "dicoding-financial.png",
+            category: "others"
+        },
+        {
+            title: "Fundamentals of Project Management",
+            description: "Project management fundamentals certificate from Dicoding",
+            image: "dicoding-manajemenproyek.png",
+            category: "others"
         }
     ],
 
