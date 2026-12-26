@@ -131,6 +131,12 @@ const PORTFOLIO_DATA = {
             description: "Project management fundamentals certificate from Dicoding",
             image: "dicoding-manajemenproyek.png",
             category: "others"
+        },
+        {
+            title: "Java Intermediate",
+            description: "Intermediate Java course from Sololearn",
+            image: "sololearninterjava.jpg",
+            category: "java"
         }
     ],
 
